@@ -1,0 +1,34 @@
+:root {
+  /* Exact palette from Behance #258281553 (Datalane) */
+  --bluelane: #2E23FF;
+  --bluelane-hover: #2118CC;
+  --bluelane-soft: #4339FF;
+  --bluelane-tint: #EAE9FF;
+  --black: #000000;
+  --dark-black: #262626;
+  --charcoal-line: #383838;
+  --gray-medium: #565656;
+  --gray-dark: #A8A8A8;
+  --gray: #DDDDDD;
+  --light: #ECECEC;
+  --white: #FFFFFF;
+  --alarm: #FF3B4F;
+
+  /* 3-typeface editorial + technical pairing */
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Sharp architectural geometry */
+  --radius-none: 0px;
+  --radius-chip: 2px;
+
+  /* Spacing scale */
+  --header-height: 58px;
+  --container-max: 1440px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --section-pad-y: clamp(3.75rem, 7vw, 6.25rem);
+
+  /* Motion */
+  --ease-sharp: cubic-bezier(0.22, 1, 0.36, 1);
+}
