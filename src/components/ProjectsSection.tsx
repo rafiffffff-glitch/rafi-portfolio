@@ -14,8 +14,9 @@ interface ProjectsSectionProps {
 
 const CATEGORIES: Array<{ id: ProjectCategory; label: string }> = [
   { id: 'ALL', label: 'ALL [05]' },
-  { id: 'AI & ML', label: 'AI & ML [02]' },
+  { id: 'AI & ML', label: 'AI & ML [01]' },
   { id: 'WEB & APPS', label: 'WEB & APPS [01]' },
+  { id: 'IOT', label: 'IOT [01]' },
   { id: 'SECURITY & INFRA', label: 'SECURITY & INFRA [02]' },
 ];
 
@@ -323,6 +324,21 @@ export function ProjectsSection({
                   <p>{activeProject.outcome}</p>
                 </div>
               </div>
+
+              {activeProject.flowSteps && activeProject.flowSteps.length > 0 && (
+                <div className="modal-flow-block" aria-label="System flow sequence">
+                  <div className="modal-flow-head">
+                    <span>SYSTEM_FLOW_SEQUENCE</span>
+                    <span>{activeProject.flowSteps.length} STAGES</span>
+                  </div>
+                  {activeProject.flowSteps.map((step) => (
+                    <div key={step.stage} className="modal-flow-row">
+                      <span className="modal-flow-stage">{step.stage}</span>
+                      <p className="modal-flow-detail">{step.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div
                 style={{

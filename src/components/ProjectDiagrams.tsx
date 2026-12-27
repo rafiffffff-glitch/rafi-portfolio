@@ -115,98 +115,130 @@ export function ProjectDiagram({ diagramKey }: { diagramKey: ProjectDiagramKey }
     );
   }
 
-  if (diagramKey === 'ai-workflow') {
+  if (diagramKey === 'esp32-iot') {
     return (
       <svg
         viewBox="0 0 460 280"
         fill="none"
         role="img"
-        aria-label="Node-based AI workflow graph prototype showing custom API nodes and dynamic model chaining"
+        aria-label="ESP32 power-gated smart trash bin sequential state-machine diagram"
         style={{ width: '100%', height: 'auto', maxHeight: 280 }}
       >
-        {/* Subtle blueprint dot grid */}
         <defs>
-          <pattern id="wf-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="0.9" fill="rgba(46,35,255,0.28)" />
+          <pattern id="iot-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.9" fill="rgba(46,35,255,0.26)" />
           </pattern>
         </defs>
         <rect x="12" y="12" width="436" height="256" fill="#FFFFFF" stroke="#2E23FF" strokeWidth="1.5" />
-        <rect x="12" y="12" width="436" height="256" fill="url(#wf-dots)" />
+        <rect x="12" y="12" width="436" height="256" fill="url(#iot-dots)" />
 
-        {/* Connections */}
-        <path d="M138 92 C 166 92, 166 68, 194 68" stroke="#2E23FF" strokeWidth="1.5" />
-        <path d="M138 92 C 166 92, 166 154, 194 154" stroke="#2E23FF" strokeWidth="1.5" />
-        <path d="M312 68 C 334 68, 334 112, 348 112" stroke="#2E23FF" strokeWidth="1.5" />
-        <path d="M312 154 C 334 154, 334 112, 348 112" stroke="#2E23FF" strokeWidth="1.5" />
-        <path d="M253 190 L253 212 L348 212" stroke="#2E23FF" strokeWidth="1.2" strokeDasharray="3 3" />
-
-        {/* Node 1: Input */}
-        <rect x="28" y="60" width="110" height="64" fill="#FFFFFF" stroke="#000000" strokeWidth="1.3" />
-        <rect x="28" y="60" width="110" height="19" fill="#000000" />
-        <text x="36" y="73" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="8">
-          NODE_01 · INPUT
+        {/* Header bar */}
+        <line x1="12" y1="42" x2="448" y2="42" stroke="#2E23FF" strokeWidth="1" />
+        <rect x="24" y="21" width="12" height="12" fill="#2E23FF" />
+        <text x="44" y="31" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="9.5" fontWeight="600">
+          ESP32_SMART_BIN / SEQUENTIAL_POWER_FSM
         </text>
-        <text x="36" y="96" fill="#000000" fontFamily="Geist Mono, monospace" fontSize="7.5">
-          prompt + context
-        </text>
-        <text x="36" y="110" fill="#565656" fontFamily="Geist Mono, monospace" fontSize="7">
-          schema: json/text
-        </text>
-        <circle cx="138" cy="92" r="4" fill="#2E23FF" />
-
-        {/* Node 2: Model A */}
-        <rect x="194" y="34" width="118" height="68" fill="#2E23FF" stroke="#2E23FF" strokeWidth="1.3" />
-        <text x="204" y="51" fill="rgba(255,255,255,0.8)" fontFamily="Geist Mono, monospace" fontSize="7.5">
-          NODE_02 · MODEL_A
-        </text>
-        <text x="204" y="70" fill="#FFFFFF" fontFamily="DM Sans, sans-serif" fontSize="11.5" fontWeight="700">
-          Reasoning Step
-        </text>
-        <text x="204" y="88" fill="rgba(255,255,255,0.85)" fontFamily="Geist Mono, monospace" fontSize="7">
-          api: custom_endpoint
-        </text>
-        <circle cx="194" cy="68" r="4" fill="#FFFFFF" stroke="#2E23FF" strokeWidth="1.2" />
-        <circle cx="312" cy="68" r="4" fill="#FFFFFF" stroke="#2E23FF" strokeWidth="1.2" />
-
-        {/* Node 3: Model B */}
-        <rect x="194" y="122" width="118" height="68" fill="#EAE9FF" stroke="#2E23FF" strokeWidth="1.3" />
-        <text x="204" y="139" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="7.5" fontWeight="600">
-          NODE_03 · MODEL_B
-        </text>
-        <text x="204" y="158" fill="#000000" fontFamily="DM Sans, sans-serif" fontSize="11.5" fontWeight="700">
-          Router / Filter
-        </text>
-        <text x="204" y="176" fill="#565656" fontFamily="Geist Mono, monospace" fontSize="7">
-          temp: 0.2 · chain: on
-        </text>
-        <circle cx="194" cy="154" r="4" fill="#2E23FF" />
-        <circle cx="312" cy="154" r="4" fill="#2E23FF" />
-
-        {/* Node 4: Output */}
-        <rect x="348" y="80" width="84" height="64" fill="#FFFFFF" stroke="#000000" strokeWidth="1.3" />
-        <rect x="348" y="80" width="84" height="19" fill="#2E23FF" />
-        <text x="355" y="93" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="7.5">
-          OUTPUT
-        </text>
-        <text x="355" y="116" fill="#000000" fontFamily="Geist Mono, monospace" fontSize="7.2">
-          merged_resp
-        </text>
-        <text x="355" y="130" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="7">
-          [200 OK]
-        </text>
-        <circle cx="348" cy="112" r="4" fill="#2E23FF" />
-
-        {/* Telemetry strip */}
-        <rect x="348" y="196" width="84" height="32" fill="#000000" />
-        <text x="356" y="210" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="7">
-          DYNAMIC
-        </text>
-        <text x="356" y="221" fill="#9DA0FF" fontFamily="Geist Mono, monospace" fontSize="7">
-          CONFIG LOG
+        <rect x="348" y="20" width="88" height="15" fill="#EAE9FF" stroke="#2E23FF" strokeWidth="0.9" />
+        <text x="357" y="30" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="7.8">
+          WI-FI: ≤8S CAP
         </text>
 
-        <text x="28" y="250" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="8">
-          GRAPH_ENGINE · CUSTOM API KEYS · MULTI-MODEL CHAINING
+        {/* Connector arrows between FSM nodes */}
+        <line x1="138" y1="95" x2="162" y2="95" stroke="#2E23FF" strokeWidth="1.5" />
+        <polygon points="162,95 156,91.5 156,98.5" fill="#2E23FF" />
+        <line x1="296" y1="95" x2="320" y2="95" stroke="#2E23FF" strokeWidth="1.5" />
+        <polygon points="320,95 314,91.5 314,98.5" fill="#2E23FF" />
+
+        {/* Down arrow from S2 Inner to RTC Deep Sleep & feedback loop */}
+        <path d="M379 130 L379 156" stroke="#2E23FF" strokeWidth="1.5" />
+        <polygon points="379,158 375.5,152 382.5,152" fill="#2E23FF" />
+        <path d="M268 189 L229 189 L229 133" stroke="#000000" strokeWidth="1.1" strokeDasharray="3 3" />
+        <polygon points="229,131 225.5,137 232.5,137" fill="#000000" />
+        <text
+          x="221"
+          y="233"
+          textAnchor="middle"
+          fill="#000000"
+          fontFamily="Geist Mono, monospace"
+          fontSize="6.7"
+          fontWeight="600"
+        >
+          &gt;15cm / 10s → UNLOCK
+        </text>
+
+        {/* Node 01: Boot */}
+        <rect x="24" y="60" width="114" height="70" fill="#FFFFFF" stroke="#000000" strokeWidth="1.3" />
+        <rect x="24" y="60" width="114" height="19" fill="#000000" />
+        <text x="32" y="73" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="7.6">
+          01 · BOOT
+        </text>
+        <text x="32" y="95" fill="#000000" fontFamily="Geist Mono, monospace" fontSize="7.2">
+          stabilize power
+        </text>
+        <text x="32" y="108" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="7.1">
+          NTP + TG active
+        </text>
+        <text x="32" y="121" fill="#565656" fontFamily="Geist Mono, monospace" fontSize="6.9">
+          → Wi-Fi OFF
+        </text>
+
+        {/* Node 02: Front Sensor & Servo */}
+        <rect x="162" y="60" width="134" height="70" fill="#2E23FF" stroke="#2E23FF" strokeWidth="1.3" />
+        <text x="172" y="76" fill="rgba(255,255,255,0.85)" fontFamily="Geist Mono, monospace" fontSize="7.5">
+          02 · S1 FRONT
+        </text>
+        <text x="172" y="95" fill="#FFFFFF" fontFamily="DM Sans, sans-serif" fontSize="10.8" fontWeight="700">
+          3× Med ≤ 30 cm
+        </text>
+        <text x="172" y="110" fill="rgba(255,255,255,0.92)" fontFamily="Geist Mono, monospace" fontSize="7">
+          servo +5°: 0°→75°
+        </text>
+        <text x="172" y="122" fill="rgba(255,255,255,0.8)" fontFamily="Geist Mono, monospace" fontSize="6.8">
+          hold 3s → 0° detach
+        </text>
+
+        {/* Node 03: Inner Fill Sensor */}
+        <rect x="320" y="60" width="116" height="70" fill="#EAE9FF" stroke="#2E23FF" strokeWidth="1.3" />
+        <text x="328" y="76" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="7.5" fontWeight="600">
+          03 · S2 INNER
+        </text>
+        <text x="328" y="95" fill="#000000" fontFamily="DM Sans, sans-serif" fontSize="10.5" fontWeight="700">
+          3× Med ≤ 10 cm
+        </text>
+        <text x="328" y="110" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="7">
+          LOCK + TG/Excel
+        </text>
+        <text x="328" y="122" fill="#565656" fontFamily="Geist Mono, monospace" fontSize="6.8">
+          &gt;15cm → UNLOCK
+        </text>
+
+        {/* Node 04: RTC Deep Sleep */}
+        <rect x="268" y="158" width="168" height="62" fill="#FFFFFF" stroke="#000000" strokeWidth="1.3" />
+        <rect x="268" y="158" width="168" height="19" fill="#2E23FF" />
+        <text x="278" y="171" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="7.5">
+          04 · RTC DEEP SLEEP
+        </text>
+        <text x="278" y="194" fill="#000000" fontFamily="Geist Mono, monospace" fontSize="7.5" fontWeight="600">
+          22:00 – 06:00 WIB
+        </text>
+        <text x="278" y="208" fill="#565656" fontFamily="Geist Mono, monospace" fontSize="7">
+          lock state persisted in RTC
+        </text>
+
+        {/* Left compact telemetry legend box */}
+        <rect x="24" y="158" width="150" height="62" fill="#000000" />
+        <text x="34" y="176" fill="#9DA0FF" fontFamily="Geist Mono, monospace" fontSize="7.2">
+          POWER_POLICY: ALTERNATING
+        </text>
+        <text x="34" y="192" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="7.1">
+          • 1 subsystem active / turn
+        </text>
+        <text x="34" y="206" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="7.1">
+          • Wi-Fi retry capped @ 8s
+        </text>
+
+        <text x="24" y="250" fill="#2E23FF" fontFamily="Geist Mono, monospace" fontSize="8">
+          POWER-GATED IOT · DUAL ULTRASONIC · TELEGRAM + EXCEL
         </text>
       </svg>
     );

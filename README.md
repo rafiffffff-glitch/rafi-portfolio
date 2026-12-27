@@ -13,7 +13,7 @@ Built with **React 19 + TypeScript + Vite + Vanilla CSS**, designed around a Swi
    - **ECG Arrhythmia Classification** (PhysioNet MIT-BIH · Confusion Matrix, Error Analysis, Colab Pipeline)
    - **CTF CAC 2026 Write-Ups** (Poster Ormawa Binwalk Forensics & Low-Exponent RSA CRT)
    - **FocusMatrix** ([GitHub](https://github.com/rafiffffff-glitch/FocusMatrix))
-   - **Node-Based AI Workflow App Prototype**
+   - **ESP32 Power-Gated Smart Trash Bin (IoT)**
    - **Hardened Self-Hosted Nextcloud Server**
 5. **Contact⁴** (`#contact`) — Direct public channels (`rafi5465646@gmail.com`, LinkedIn, GitHub), one-click copy email, and thermal-receipt message composer.
 

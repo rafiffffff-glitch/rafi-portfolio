@@ -94,7 +94,7 @@ function BentoDiagram({
           </g>
         ))}
         <text x="14" y="92" fill={stroke} fontFamily="Geist Mono, monospace" fontSize="7.5">
-          REACT / GEMINI / CHAINED NODES
+          REACT / GEMINI / ESP32 IOT
         </text>
       </svg>
     );

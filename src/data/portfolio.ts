@@ -9,9 +9,14 @@ export interface ProjectFigure {
   caption: string;
 }
 
-export type ProjectCategory = 'ALL' | 'AI & ML' | 'WEB & APPS' | 'SECURITY & INFRA';
+export type ProjectCategory = 'ALL' | 'AI & ML' | 'WEB & APPS' | 'IOT' | 'SECURITY & INFRA';
 
-export type ProjectDiagramKey = 'focusmatrix' | 'ai-workflow' | 'nextcloud';
+export type ProjectDiagramKey = 'focusmatrix' | 'esp32-iot' | 'nextcloud';
+
+export interface ProjectFlowStep {
+  stage: string;
+  detail: string;
+}
 
 export interface ProjectItem {
   id: string;
@@ -27,6 +32,7 @@ export interface ProjectItem {
   outcome: string;
   tech: string[];
   metrics: MetricItem[];
+  flowSteps?: ProjectFlowStep[];
   figures?: ProjectFigure[];
   diagramKey?: ProjectDiagramKey;
   repoUrl?: string;
@@ -143,8 +149,8 @@ export const STACK_GROUPS = [
     items: ['TypeScript', 'React', 'Vite', 'JavaScript', 'Go', 'Firebase', 'Express'],
   },
   {
-    label: 'Security & Infra',
-    items: ['Apache', 'Nextcloud', 'UFW', 'Fail2Ban', 'Cloudflare Tunnel', 'Git & GitHub', 'CTF / RSA'],
+    label: 'IoT, Sec & Infra',
+    items: ['ESP32', 'Apache', 'Nextcloud', 'UFW', 'Fail2Ban', 'Cloudflare Tunnel', 'Git & GitHub', 'CTF / RSA'],
   },
 ];
 
@@ -167,12 +173,12 @@ export const BENTO_PILLARS: BentoPillar[] = [
     targetProjectId: 'ecg-arrhythmia',
   },
   {
-    code: 'PILLAR_03 · PRODUCT & AI',
-    title: 'Full-stack apps & node-based AI workflow chaining',
+    code: 'PILLAR_03 · WEB & IOT SYSTEMS',
+    title: 'Full-stack web apps & power-gated ESP32 IoT',
     description:
-      'Shipping FocusMatrix (React 19, Vite, Firebase, Gemini API) and prototyping custom multi-model graph pipelines.',
+      'Shipping FocusMatrix (React 19, Firebase, Gemini API) alongside sequential ESP32 smart-bin firmware with median filtering, Telegram alerts, and RTC deep sleep.',
     diagram: 'workflow-matrix',
-    targetProjectId: 'focusmatrix',
+    targetProjectId: 'esp32-smart-bin',
   },
   {
     code: 'PILLAR_04 · SECURITY & INFRA',
@@ -401,28 +407,55 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/rafiffffff-glitch/FocusMatrix',
   },
   {
-    id: 'ai-workflow-prototype',
+    id: 'esp32-smart-bin',
     code: 'PRJ_04',
-    title: 'Node-Based AI Workflow App Prototype',
-    shortTitle: 'Node-Based AI Workflow',
-    category: 'AI & ML',
+    title: 'ESP32 Power-Gated Smart Trash Bin (IoT)',
+    shortTitle: 'ESP32 Smart Trash Bin',
+    category: 'IOT',
     year: '2026',
-    role: 'Designer & Prototype Engineer',
+    role: 'Embedded Systems & IoT Developer',
     summary:
-      'Interactive visual node-graph prototype enabling custom API endpoint configuration and dynamic multi-model AI chaining.',
+      'Power-gated ESP32 smart waste bin engineered around sequential, non-overlapping hardware stages—combining dual 3× median-filtered ultrasonic sensors, soft-start servo actuation, on-demand Wi-Fi telemetry (Telegram + Excel), and scheduled RTC deep sleep.',
     problem:
-      'Linear single-prompt chat interfaces make it hard to compose repeatable, multi-step AI pipelines that mix different models, system prompts, and custom API providers.',
+      'Battery-powered IoT bins fail quickly when Wi-Fi radios, ultrasonic sensors, and servo motors stay active concurrently, while raw ultrasonic readings trigger false lid openings and sudden servo torque spikes cause brownouts.',
     approach:
-      'Prototyped a modular directed-graph workflow interface where each node encapsulates model parameters, custom API configuration, and typed inputs/outputs that chain dynamically into downstream nodes.',
+      'Orchestrated every subsystem in alternating turns: boot power stabilization before brief NTP/Telegram Wi-Fi sync; front ultrasonic 3× median filtering (≤30 cm) driving soft-start +5° servo stepping (0°→75°, 3s hold, detach); post-closure inner 3× median fill sensing (≤10 cm lid lock, 8s Wi-Fi cap for Telegram + Excel logging); 10s re-polling auto-unlock (>15 cm); and 22:00–06:00 WIB deep sleep with full-state retention in RTC memory.',
     outcome:
-      'Validated an extensible architectural pattern for composable AI tooling alongside React, Vite, JavaScript, and Git-based workflows.',
-    tech: ['React', 'Vite', 'JavaScript', 'Dynamic Chaining', 'Custom API Config'],
+      'Delivered a responsive, fault-tolerant smart bin that avoids Wi-Fi hangs via an 8-second connection cap, prevents brownouts via soft-start servo control, logs fill history to Telegram & Excel, and remembers full-bin lock state across overnight deep sleep.',
+    tech: ['ESP32', 'C++ / Arduino', 'Dual Ultrasonic', 'Servo Soft-Start', 'Telegram Bot', 'Excel Logging', 'RTC Deep Sleep'],
     metrics: [
-      { value: 'Node Graph', label: 'Architecture' },
-      { value: 'Multi-API', label: 'Configuration' },
-      { value: 'Prototype', label: 'Build Stage' },
+      { value: '3× Median', label: 'Sensor Filtering' },
+      { value: '0° → 75°', label: 'Soft-Start Servo' },
+      { value: '22–06 WIB', label: 'Deep Sleep + RTC' },
     ],
-    diagramKey: 'ai-workflow',
+    flowSteps: [
+      {
+        stage: '01 · BOOTING',
+        detail:
+          'Power-stabilization delay (servo idle) → brief Wi-Fi ON for NTP time sync & Telegram active alert → Wi-Fi OFF.',
+      },
+      {
+        stage: '02 · STANDBY & LID',
+        detail:
+          'Front ultrasonic (3× median) detects hand ≤ 30 cm → soft-start servo (+5° steps, 0° → 75°) → 3s hold → close 75° → 0° → detach.',
+      },
+      {
+        stage: '03 · FILL CHECK',
+        detail:
+          'Inner ultrasonic (3× median) measures remaining clearance once lid settles. > 10 cm returns to standby; ≤ 10 cm locks lid & runs Wi-Fi (8s cap) for Telegram full alert + Excel log → Wi-Fi OFF.',
+      },
+      {
+        stage: '04 · AUTO-RESET',
+        detail:
+          'While locked full, re-checks inner sensor every 10s → once emptied (> 15 cm), automatically unlocks lid, resets status, and dispatches Telegram emptied notice.',
+      },
+      {
+        stage: '05 · NIGHT SLEEP',
+        detail:
+          'Scheduled deep sleep from 22:00 to 06:00 WIB with full-bin status persisted in RTC memory so the ESP32 restores exact lock state on morning wake.',
+      },
+    ],
+    diagramKey: 'esp32-iot',
   },
   {
     id: 'nextcloud-server',
