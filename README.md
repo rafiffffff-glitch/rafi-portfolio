@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# Rafi Ihsan Santoso — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal engineering portfolio for **Rafi Ihsan Santoso** (Information Technology Undergraduate, Telkom University — Bandung, Indonesia), covering AI/ML pipelines, data analytics, full-stack web apps, CTF write-ups, and self-hosted infrastructure.
 
-Currently, two official plugins are available:
+Built with **React 19 + TypeScript + Vite + Vanilla CSS**, designed around a Swiss Technical Brutalism × Editorial visual system (`#2E23FF` Electric Cobalt, `#000000`, `#565656`, `#ECECEC`, sharp `0px` geometry, `1px` architectural hairline grids, fine film grain, and `DM Sans` / `Newsreader` / `Geist Mono`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Sections
 
-## React Compiler
+1. **Portofolio¹** (`#portofolio`) — Full-bleed cobalt Hero, telemetry strip, and 4-column featured focus bento grid.
+2. **Bio²** (`#bio`) — Editorial narrative, **SPIS Laboratory** ML/DL Study Group experience (`98.76%` accuracy, `94.18%` macro recall), education timeline, and stack matrix.
+3. **Awards, Honors & Certifications** (`#awards`) — Positioned immediately after Bio. Features 2026 finalist honors (**CAC** & **AGERA**) and 7 filterable credentials with interactive lightbox preview and verification links.
+4. **Projek³** (`#projek`) — Filterable gallery covering all 5 projects (`PRJ_01`–`PRJ_05`) with interactive Case Study modals and multi-figure switchers:
+   - **ECG Arrhythmia Classification** (PhysioNet MIT-BIH · Confusion Matrix, Error Analysis, Colab Pipeline)
+   - **CTF CAC 2026 Write-Ups** (Poster Ormawa Binwalk Forensics & Low-Exponent RSA CRT)
+   - **FocusMatrix** ([GitHub](https://github.com/rafiffffff-glitch/FocusMatrix))
+   - **Node-Based AI Workflow App Prototype**
+   - **Hardened Self-Hosted Nextcloud Server**
+5. **Contact⁴** (`#contact`) — Direct public channels (`rafi5465646@gmail.com`, LinkedIn, GitHub), one-click copy email, and thermal-receipt message composer.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Production Build
+
+```bash
+npx tsc --noEmit && npm run build
+npm run preview
+```
+
+## Deploy to Vercel
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import `rafiffffff-glitch/rafi-portfolio`.
+2. Vercel auto-detects **Vite** via `vercel.json` (Build Command: `npm run build`, Output Directory: `dist`).
+3. Click **Deploy**.

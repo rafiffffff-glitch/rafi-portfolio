@@ -650,6 +650,24 @@ a {
   margin-top: 0.35rem;
 }
 
+@media (max-width: 1120px) {
+  .constellation-label {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-grid-lines .star-node {
+    display: none;
+  }
+  .hero-grid-v:first-child {
+    left: 4% !important;
+  }
+  .hero-grid-v:nth-child(2) {
+    left: 96% !important;
+  }
+}
+
 @media (max-width: 720px) {
   .hero-telemetry {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1368,11 +1386,11 @@ a {
   background-color: #F6F6F9;
   position: relative;
   overflow: hidden;
-  padding: 1rem;
+  padding: 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 260px;
+  height: 308px;
   cursor: pointer;
   border-top: 0;
   border-left: 0;
@@ -1383,17 +1401,22 @@ a {
 .project-card.is-wide .project-card-visual {
   border-bottom: 0;
   border-right: 1px solid var(--black);
+  height: auto;
   min-height: 360px;
 }
 
 .project-card-visual img {
-  max-height: 300px;
+  max-height: 270px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   border: 1px solid var(--gray);
   background-color: var(--white);
   transition: transform 240ms var(--ease-sharp);
+}
+
+.project-card.is-wide .project-card-visual img {
+  max-height: 330px;
 }
 
 .project-card-visual:hover img {
@@ -1506,10 +1529,15 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .project-card-visual {
+    height: auto;
+    min-height: 220px;
+  }
+
   .project-card.is-wide .project-card-visual {
     border-right: 0;
     border-bottom: 1px solid var(--black);
-    min-height: 260px;
+    min-height: 240px;
   }
 }
 
@@ -1743,14 +1771,16 @@ a {
 .receipt-edge {
   height: 12px;
   width: 100%;
-  background-image:
-    linear-gradient(135deg, transparent 50%, var(--white) 50%),
-    linear-gradient(-135deg, transparent 50%, var(--white) 50%);
+  margin-bottom: -1px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpolygon points='0,12 8,0 16,12' fill='%23FFFFFF'/%3E%3C/svg%3E");
   background-size: 16px 12px;
   background-repeat: repeat-x;
+  background-position: bottom left;
 }
 
 .receipt-edge-bottom {
+  margin-bottom: 0;
+  margin-top: -1px;
   transform: rotate(180deg);
 }
 

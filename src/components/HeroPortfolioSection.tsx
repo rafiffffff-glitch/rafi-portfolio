@@ -158,7 +158,7 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
           <span className="star-node" style={{ left: '80%', top: '76%' }} />
         </div>
 
-        {/* Constellation vector lines & monospace telemetry dots */}
+        {/* Constellation vector lines & monospace telemetry dots placed strictly outside text zones */}
         <svg
           className="hero-constellation"
           viewBox="0 0 1440 700"
@@ -168,34 +168,36 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
           style={{ transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)` }}
         >
           <path
-            d="M110 155 L420 210 L1080 120 L1340 245 M180 510 L510 470 L980 545 L1295 430 M420 210 L510 470 M1080 120 L980 545"
-            stroke="rgba(255,255,255,0.22)"
+            d="M78 230 L215 165 L288 395 L110 465 M1360 195 L1215 155 L1170 420 L1340 468 M215 165 L490 92 M1215 155 L955 88"
+            stroke="rgba(255,255,255,0.2)"
             strokeWidth="1"
           />
           {[
-            { cx: 110, cy: 155, label: 'BANDUNG · 06°58\'S' },
-            { cx: 420, cy: 210, label: 'MIT-BIH · 109K' },
-            { cx: 1080, cy: 120, label: 'SPIS LAB · ID' },
-            { cx: 1340, cy: 245, label: 'TELKOM UNIV' },
-            { cx: 180, cy: 510, label: 'CTF · CAC 2026' },
-            { cx: 980, cy: 545, label: 'FOCUSMATRIX' },
-            { cx: 1295, cy: 430, label: 'NEXTCLOUD · 2FA' },
-            { cx: 265, cy: 335 },
-            { cx: 640, cy: 130 },
-            { cx: 790, cy: 560 },
-            { cx: 1190, cy: 315 },
-            { cx: 340, cy: 590 },
+            { cx: 78, cy: 230, label: 'BANDUNG · 06°58\'S', align: 'start' as const },
+            { cx: 72, cy: 345, label: 'MIT-BIH · 109K', align: 'start' as const },
+            { cx: 110, cy: 465, label: 'CTF · CAC 2026', align: 'start' as const },
+            { cx: 1360, cy: 195, label: 'TELKOM UNIV', align: 'end' as const },
+            { cx: 1368, cy: 325, label: 'SPIS LAB · ID', align: 'end' as const },
+            { cx: 1340, cy: 468, label: 'NEXTCLOUD · 2FA', align: 'end' as const },
+            { cx: 215, cy: 165 },
+            { cx: 490, cy: 92 },
+            { cx: 955, cy: 88 },
+            { cx: 1215, cy: 155 },
+            { cx: 288, cy: 395 },
+            { cx: 1170, cy: 420 },
           ].map((pt, i) => (
-            <g key={i}>
-              <circle cx={pt.cx} cy={pt.cy} r={pt.label ? 3.5 : 2.2} fill="#FFFFFF" opacity="0.92" />
+            <g key={i} className={pt.label ? 'constellation-labeled-node' : undefined}>
+              <circle cx={pt.cx} cy={pt.cy} r={pt.label ? 3.5 : 2.1} fill="#FFFFFF" opacity="0.9" />
               {pt.label && (
                 <text
-                  x={pt.cx + 9}
-                  y={pt.cy + 3}
-                  fill="rgba(255,255,255,0.78)"
+                  x={pt.align === 'end' ? pt.cx - 10 : pt.cx + 10}
+                  y={pt.cy + 3.5}
+                  textAnchor={pt.align}
+                  fill="rgba(255,255,255,0.8)"
                   fontFamily="Geist Mono, monospace"
                   fontSize="10"
                   letterSpacing="0.06em"
+                  className="constellation-label"
                 >
                   {pt.label}
                 </text>
