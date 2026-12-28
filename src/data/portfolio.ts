@@ -284,6 +284,7 @@ export const CERTIFICATES: CertificateItem[] = [
     programType: 'Credential · Valid until Jun 2027',
     issuedDate: 'Dec 2026',
     credentialId: '205309324',
+    image: '/assets/certificates/cert-openai-ai-foundations.png',
     skills: ['AI Fundamentals', 'Responsible AI'],
   },
   {
