@@ -1,39 +1,36 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import {
-  PROJECTS,
+  getPortfolioContent,
+  type Lang,
   type ProjectCategory,
   type ProjectItem,
 } from '../data/portfolio';
 import { ProjectDiagram } from './ProjectDiagrams';
 
 interface ProjectsSectionProps {
+  lang: Lang;
   selectedProjectId: string | null;
   onSelectProject: (id: string | null) => void;
 }
 
-const CATEGORIES: Array<{ id: ProjectCategory; label: string }> = [
-  { id: 'ALL', label: 'ALL [05]' },
-  { id: 'AI & ML', label: 'AI & ML [01]' },
-  { id: 'WEB & APPS', label: 'WEB & APPS [01]' },
-  { id: 'IOT', label: 'IOT [01]' },
-  { id: 'SECURITY & INFRA', label: 'SECURITY & INFRA [02]' },
-];
-
 export function ProjectsSection({
+  lang,
   selectedProjectId,
   onSelectProject,
 }: ProjectsSectionProps) {
   const [category, setCategory] = useState<ProjectCategory>('ALL');
   const [figureIndex, setFigureIndex] = useState(0);
 
+  const { ui, projects } = getPortfolioContent(lang);
+
   const visibleProjects =
     category === 'ALL'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === category);
+      ? projects
+      : projects.filter((project) => project.category === category);
 
   const activeProject: ProjectItem | null =
-    selectedProjectId ? PROJECTS.find((p) => p.id === selectedProjectId) ?? null : null;
+    selectedProjectId ? projects.find((p) => p.id === selectedProjectId) ?? null : null;
 
   useEffect(() => {
     setFigureIndex(0);
@@ -68,19 +65,20 @@ export function ProjectsSection({
         <div className="section-heading-row">
           <div>
             <span className="section-tag" style={{ color: 'var(--bluelane)' }}>
-              [03 / PROJEK · SELECTED WORK]
+              {ui.projects.tag}
             </span>
             <h2 id="projek-heading" className="section-title">
-              Research, systems &amp; <span className="highlight-blue">shipped builds</span>
+              {ui.projects.headingStart}
+              <span className="highlight-blue">{ui.projects.headingHighlight}</span>
             </h2>
           </div>
 
           <div
             className="filter-tabs filter-tabs-light"
             role="tablist"
-            aria-label="Filter projects by category"
+            aria-label={ui.projects.filterAria}
           >
-            {CATEGORIES.map((tab) => (
+            {ui.projects.filters.map((tab) => (
               <button
                 key={tab.id}
                 id={`project-filter-${tab.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
@@ -110,12 +108,12 @@ export function ProjectsSection({
                   type="button"
                   className="project-card-visual"
                   onClick={() => onSelectProject(project.id)}
-                  aria-label={`Open case study for ${project.title}`}
+                  aria-label={ui.projects.openStudyAria(project.title)}
                 >
                   <span className="project-visual-tag">
                     {project.figures
-                      ? `${project.figures.length} FIGURES`
-                      : 'SYSTEM DIAGRAM'}
+                      ? ui.projects.figuresBadge(project.figures.length)
+                      : ui.projects.diagramBadge}
                   </span>
 
                   {primaryFigure ? (
@@ -133,7 +131,8 @@ export function ProjectsSection({
                   <div>
                     <div className="project-meta-row">
                       <span>
-                        <span className="project-code">{project.code}</span> · {project.category}
+                        <span className="project-code">{project.code}</span> ·{' '}
+                        {ui.projects.categoryLabels[project.category]}
                       </span>
                       <span>{project.year}</span>
                     </div>
@@ -166,7 +165,7 @@ export function ProjectsSection({
                       className="btn-go-deeper"
                       onClick={() => onSelectProject(project.id)}
                     >
-                      go deeper
+                      {ui.projects.goDeeper}
                     </button>
 
                     {project.repoUrl ? (
@@ -186,7 +185,7 @@ export function ProjectsSection({
                           fontWeight: 600,
                         }}
                       >
-                        <span>GitHub</span>
+                        <span>{ui.projects.githubLabel}</span>
                         <ExternalLink size={12} strokeWidth={1.75} />
                       </a>
                     ) : (
@@ -205,7 +204,6 @@ export function ProjectsSection({
         </div>
       </div>
 
-      {/* Case Study Modal */}
       {activeProject && (
         <div
           className="modal-backdrop"
@@ -220,14 +218,15 @@ export function ProjectsSection({
           >
             <div className="modal-header">
               <span className="mono" style={{ fontSize: '0.72rem', letterSpacing: '0.07em' }}>
-                [{activeProject.code} · {activeProject.category}] · {activeProject.year}
+                [{activeProject.code} · {ui.projects.categoryLabels[activeProject.category]}] ·{' '}
+                {activeProject.year}
               </span>
               <button
                 id="case-study-close"
                 type="button"
                 className="modal-close-btn"
                 onClick={() => onSelectProject(null)}
-                aria-label="Close project case study"
+                aria-label={ui.projects.closeModalAria}
               >
                 <X size={16} strokeWidth={1.75} />
               </button>
@@ -260,20 +259,19 @@ export function ProjectsSection({
                 {activeProject.role}
               </p>
 
-              {/* Figure Gallery OR Wireframe Diagram */}
               {activeFigure && activeProject.figures ? (
                 <div>
                   <div className="modal-gallery-stage">
                     <img src={activeFigure.src} alt={activeFigure.caption} />
                   </div>
                   <div className="modal-gallery-caption">
-                    FIG_0{figureIndex + 1} — {activeFigure.caption}
+                    {ui.projects.figPrefix(figureIndex + 1)} {activeFigure.caption}
                   </div>
                   {activeProject.figures.length > 1 && (
                     <div
                       className="modal-gallery-tabs"
                       role="tablist"
-                      aria-label="Project figures"
+                      aria-label={ui.projects.figuresTabAria}
                     >
                       {activeProject.figures.map((fig, idx) => (
                         <button
@@ -312,24 +310,24 @@ export function ProjectsSection({
 
               <div className="modal-story-grid">
                 <div className="modal-story-cell">
-                  <h4>01 / Problem</h4>
+                  <h4>{ui.projects.storyProblem}</h4>
                   <p>{activeProject.problem}</p>
                 </div>
                 <div className="modal-story-cell">
-                  <h4>02 / Approach</h4>
+                  <h4>{ui.projects.storyApproach}</h4>
                   <p>{activeProject.approach}</p>
                 </div>
                 <div className="modal-story-cell">
-                  <h4>03 / Outcome</h4>
+                  <h4>{ui.projects.storyOutcome}</h4>
                   <p>{activeProject.outcome}</p>
                 </div>
               </div>
 
               {activeProject.flowSteps && activeProject.flowSteps.length > 0 && (
-                <div className="modal-flow-block" aria-label="System flow sequence">
+                <div className="modal-flow-block" aria-label={ui.projects.flowHeader}>
                   <div className="modal-flow-head">
-                    <span>SYSTEM_FLOW_SEQUENCE</span>
-                    <span>{activeProject.flowSteps.length} STAGES</span>
+                    <span>{ui.projects.flowHeader}</span>
+                    <span>{ui.projects.flowStagesCount(activeProject.flowSteps.length)}</span>
                   </div>
                   {activeProject.flowSteps.map((step) => (
                     <div key={step.stage} className="modal-flow-row">
@@ -366,7 +364,7 @@ export function ProjectsSection({
                     rel="noreferrer"
                     className="btn-mono btn-mono-dark"
                   >
-                    OPEN GITHUB REPO <ExternalLink size={13} strokeWidth={1.75} />
+                    {ui.projects.openRepoBtn} <ExternalLink size={13} strokeWidth={1.75} />
                   </a>
                 )}
               </div>

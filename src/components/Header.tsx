@@ -1,20 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { PROFILE } from '../data/portfolio';
+import { CONTACT_INFO, getPortfolioContent, type Lang } from '../data/portfolio';
 
 export type NavSectionId = 'portofolio' | 'bio' | 'projek' | 'contact';
 
-const NAV_ITEMS: Array<{ id: NavSectionId; label: string; num: string }> = [
-  { id: 'portofolio', label: 'PORTOFOLIO', num: '1' },
-  { id: 'bio', label: 'BIO', num: '2' },
-  { id: 'projek', label: 'PROJEK', num: '3' },
-  { id: 'contact', label: 'CONTACT', num: '4' },
-];
+interface HeaderProps {
+  lang: Lang;
+  onChangeLang: (lang: Lang) => void;
+}
 
-export function Header() {
+export function Header({ lang, onChangeLang }: HeaderProps) {
   const [activeId, setActiveId] = useState<NavSectionId>('portofolio');
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const { ui } = getPortfolioContent(lang);
+  const navItems: Array<{ id: NavSectionId; label: string; num: string }> = [
+    { id: 'portofolio', label: ui.nav.portofolio, num: '1' },
+    { id: 'bio', label: ui.nav.bio, num: '2' },
+    { id: 'projek', label: ui.nav.projek, num: '3' },
+    { id: 'contact', label: ui.nav.contact, num: '4' },
+  ];
 
   useEffect(() => {
     const sectionIds = ['portofolio', 'bio', 'awards', 'projek', 'contact'];
@@ -59,45 +65,68 @@ export function Header() {
           href="#portofolio"
           className="brand-link"
           onClick={() => handleNavClick('portofolio')}
-          aria-label="Rafi Ihsan Santoso — back to top"
+          aria-label={ui.nav.brandAria}
         >
           <BrandMark size={28} />
-          <span>{PROFILE.brandName}</span>
+          <span>{CONTACT_INFO.brandName}</span>
           <span className="brand-meta">IDN · TELKOM UNIV · 2026</span>
         </a>
 
-        <nav className="header-nav" aria-label="Primary sections">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              id={`nav-tab-${item.id}`}
-              href={`#${item.id}`}
-              onClick={() => handleNavClick(item.id)}
-              className={`nav-tab ${activeId === item.id ? 'is-active' : ''}`}
-              aria-current={activeId === item.id ? 'true' : undefined}
-            >
-              {item.label}
-              <sup>{item.num}</sup>
-            </a>
-          ))}
-        </nav>
+        <div className="header-right">
+          <nav className="header-nav" aria-label={ui.nav.navAria}>
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                id={`nav-tab-${item.id}`}
+                href={`#${item.id}`}
+                onClick={() => handleNavClick(item.id)}
+                className={`nav-tab ${activeId === item.id ? 'is-active' : ''}`}
+                aria-current={activeId === item.id ? 'true' : undefined}
+              >
+                {item.label}
+                <sup>{item.num}</sup>
+              </a>
+            ))}
+          </nav>
 
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          className="mobile-menu-btn"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          {menuOpen ? <X size={16} strokeWidth={1.75} /> : <Menu size={16} strokeWidth={1.75} />}
-          <span>{menuOpen ? 'Close' : 'Menu'}</span>
-        </button>
+          <div className="lang-switch" role="group" aria-label={ui.nav.langGroupAria}>
+            <button
+              id="lang-btn-id"
+              type="button"
+              className={`lang-btn ${lang === 'id' ? 'is-active' : ''}`}
+              aria-pressed={lang === 'id'}
+              onClick={() => onChangeLang('id')}
+            >
+              ID
+            </button>
+            <button
+              id="lang-btn-en"
+              type="button"
+              className={`lang-btn ${lang === 'en' ? 'is-active' : ''}`}
+              aria-pressed={lang === 'en'}
+              onClick={() => onChangeLang('en')}
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            className="mobile-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <X size={16} strokeWidth={1.75} /> : <Menu size={16} strokeWidth={1.75} />}
+            <span>{menuOpen ? ui.nav.menuClose : ui.nav.menuOpen}</span>
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
-        <nav id="mobile-nav-drawer" className="mobile-nav-drawer" aria-label="Mobile sections">
-          {NAV_ITEMS.map((item) => (
+        <nav id="mobile-nav-drawer" className="mobile-nav-drawer" aria-label={ui.nav.mobileNavAria}>
+          {navItems.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}

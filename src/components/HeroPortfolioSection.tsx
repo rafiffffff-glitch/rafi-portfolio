@@ -1,8 +1,9 @@
 import { useState, type MouseEvent } from 'react';
 import { ArrowDownRight } from 'lucide-react';
-import { BENTO_PILLARS, PROFILE, type BentoPillar } from '../data/portfolio';
+import { CONTACT_INFO, getPortfolioContent, type BentoPillar, type Lang } from '../data/portfolio';
 
 interface HeroPortfolioSectionProps {
+  lang: Lang;
   onOpenProject: (projectId: string) => void;
 }
 
@@ -44,7 +45,6 @@ function BentoDiagram({
   if (type === 'calibration-funnel') {
     return (
       <svg viewBox="0 0 240 100" fill="none" aria-hidden="true">
-        {/* Wireframe perspective calibration funnel matching Datalane bento visual */}
         <ellipse cx="48" cy="50" rx="11" ry="22" stroke={stroke} strokeWidth="1.2" />
         <ellipse cx="96" cy="50" rx="14" ry="28" stroke={stroke} strokeWidth="1.1" opacity="0.85" />
         <ellipse cx="152" cy="50" rx="18" ry="36" stroke={stroke} strokeWidth="1.2" />
@@ -102,7 +102,6 @@ function BentoDiagram({
 
   return (
     <svg viewBox="0 0 240 100" fill="none" aria-hidden="true">
-      {/* Stacked isometric security planes */}
       {[0, 1, 2, 3].map((layer) => {
         const yOff = 18 + layer * 16;
         const opacity = 0.4 + layer * 0.2;
@@ -127,8 +126,9 @@ function BentoDiagram({
   );
 }
 
-export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProps) {
+export function HeroPortfolioSection({ lang, onOpenProject }: HeroPortfolioSectionProps) {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const { ui, profile, bentoPillars } = getPortfolioContent(lang);
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -140,13 +140,12 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
   const handleMouseLeave = () => setParallax({ x: 0, y: 0 });
 
   return (
-    <section id="portofolio" aria-label="Portfolio overview">
+    <section id="portofolio" aria-label={ui.hero.sectionAria}>
       <div
         className="hero-canvas has-grain"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
-        {/* Architectural hairline grid + 4-point star nodes */}
         <div className="hero-grid-lines" aria-hidden="true">
           <div className="hero-grid-v" style={{ left: '20%' }} />
           <div className="hero-grid-v" style={{ left: '80%' }} />
@@ -158,7 +157,6 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
           <span className="star-node" style={{ left: '80%', top: '76%' }} />
         </div>
 
-        {/* Constellation vector lines & monospace telemetry dots placed strictly outside text zones */}
         <svg
           className="hero-constellation"
           viewBox="0 0 1440 700"
@@ -173,7 +171,7 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
             strokeWidth="1"
           />
           {[
-            { cx: 78, cy: 230, label: 'BANDUNG · 06°58\'S', align: 'start' as const },
+            { cx: 78, cy: 230, label: "BANDUNG · 06°58'S", align: 'start' as const },
             { cx: 72, cy: 345, label: 'MIT-BIH · 109K', align: 'start' as const },
             { cx: 110, cy: 465, label: 'CTF · CAC 2026', align: 'start' as const },
             { cx: 1360, cy: 195, label: 'TELKOM UNIV', align: 'end' as const },
@@ -208,26 +206,26 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
 
         <div className="hero-inner">
           <div className="hero-topbar">
-            <span className="hero-coord">[01 / PORTOFOLIO · INDEX_2026]</span>
-            <span className="hero-coord">BANDUNG, INDONESIA · OPEN TO INTERNSHIPS</span>
+            <span className="hero-coord">{ui.hero.topLeft}</span>
+            <span className="hero-coord">{ui.hero.topRight}</span>
           </div>
 
           <div className="hero-center">
-            <p className="hero-subintro">{PROFILE.heroSubIntro}</p>
-            <h1 className="hero-title">Rafi Ihsan Santoso</h1>
-            <p className="hero-role">{PROFILE.roleHeadline}</p>
+            <p className="hero-subintro">{profile.heroSubIntro}</p>
+            <h1 className="hero-title">{CONTACT_INFO.fullName}</h1>
+            <p className="hero-role">{profile.roleHeadline}</p>
             <div className="hero-actions">
               <a href="#projek" id="hero-cta-projects" className="btn-mono btn-mono-white">
-                EXPLORE PROJECTS ↓
+                {ui.hero.ctaProjects}
               </a>
               <a href="#contact" id="hero-cta-contact" className="btn-mono btn-mono-outline-white">
-                GET IN TOUCH
+                {ui.hero.ctaContact}
               </a>
             </div>
           </div>
 
-          <div className="hero-telemetry" role="list" aria-label="Portfolio key metrics">
-            {PROFILE.heroTelemetry.map((metric) => (
+          <div className="hero-telemetry" role="list" aria-label={ui.hero.metricsAria}>
+            {profile.heroTelemetry.map((metric) => (
               <div key={metric.label} className="telemetry-cell" role="listitem">
                 <div className="telemetry-value">{metric.value}</div>
                 <div className="telemetry-label">{metric.label}</div>
@@ -237,23 +235,22 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
         </div>
       </div>
 
-      {/* Signature 4-Column Datalane Bento Strip */}
       <div className="bento-band has-grain">
         <div className="container">
           <div className="bento-header">
             <div>
               <span className="section-tag" style={{ color: 'rgba(255,255,255,0.85)' }}>
-                [FEATURED_DISCIPLINES · 04]
+                {ui.hero.bentoTag}
               </span>
-              <h2 className="bento-heading">Selected engineering focus areas</h2>
+              <h2 className="bento-heading">{ui.hero.bentoHeading}</h2>
             </div>
             <a href="#projek" className="btn-mono btn-mono-outline-white">
-              VIEW ALL 05 PROJECTS <ArrowDownRight size={14} strokeWidth={1.75} />
+              {ui.hero.bentoViewAll} <ArrowDownRight size={14} strokeWidth={1.75} />
             </a>
           </div>
 
           <div className="bento-grid">
-            {BENTO_PILLARS.map((pillar) => (
+            {bentoPillars.map((pillar) => (
               <article
                 key={pillar.code}
                 className={`bento-card ${pillar.featured ? 'is-featured' : ''}`}
@@ -267,7 +264,7 @@ export function HeroPortfolioSection({ onOpenProject }: HeroPortfolioSectionProp
                     className={`btn-go-deeper ${pillar.featured ? 'btn-go-deeper-inverted' : ''}`}
                     onClick={() => onOpenProject(pillar.targetProjectId)}
                   >
-                    go deeper
+                    {ui.hero.goDeeper}
                   </button>
                 </div>
 

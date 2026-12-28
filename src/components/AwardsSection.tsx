@@ -1,70 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Award, ChevronLeft, ChevronRight, ExternalLink, Maximize2, X } from 'lucide-react';
-import {
-  CERTIFICATES,
-  HONORS,
-  type CertIssuer,
-  type CertificateItem,
-} from '../data/portfolio';
+import { getPortfolioContent, type CertIssuer, type Lang } from '../data/portfolio';
 
-const CERT_FILTERS: Array<{ id: CertIssuer; label: string }> = [
-  { id: 'ALL', label: 'ALL [07]' },
-  { id: 'GOOGLE', label: 'GOOGLE [03]' },
-  { id: 'ANTHROPIC', label: 'ANTHROPIC [02]' },
-  { id: 'OPENAI', label: 'OPENAI [01]' },
-  { id: 'COMMUNITY', label: 'COMMUNITY [01]' },
-];
-
-function OpenAIBadgeArt({ cert }: { cert: CertificateItem }) {
-  return (
-    <div className="cert-custom-badge has-grain">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span className="mono" style={{ fontSize: '0.62rem', letterSpacing: '0.09em' }}>
-          [OPENAI · CREDENTIAL]
-        </span>
-        <span className="mono" style={{ fontSize: '0.62rem', opacity: 0.85 }}>
-          {cert.issuedDate}
-        </span>
-      </div>
-      <div>
-        <div
-          className="sans"
-          style={{ fontSize: '1.35rem', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.1 }}
-        >
-          AI Foundations
-        </div>
-        <div
-          className="serif"
-          style={{ fontSize: '0.82rem', opacity: 0.9, marginTop: '0.35rem' }}
-        >
-          Issued to Rafi Ihsan Santoso · Valid through Jun 2027
-        </div>
-      </div>
-      <div
-        className="mono"
-        style={{
-          fontSize: '0.64rem',
-          borderTop: '1px solid rgba(255,255,255,0.35)',
-          paddingTop: '0.5rem',
-          display: 'flex',
-          justifyContent: 'space-between',
-        }}
-      >
-        <span>ID: {cert.credentialId}</span>
-        <span>VERIFIED</span>
-      </div>
-    </div>
-  );
+interface AwardsSectionProps {
+  lang: Lang;
 }
 
-export function AwardsSection() {
+export function AwardsSection({ lang }: AwardsSectionProps) {
   const [filter, setFilter] = useState<CertIssuer>('ALL');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const { ui, honors, certificates } = getPortfolioContent(lang);
+
   const visibleCerts =
     filter === 'ALL'
-      ? CERTIFICATES
-      : CERTIFICATES.filter((item) => item.issuerGroup === filter);
+      ? certificates
+      : certificates.filter((item) => item.issuerGroup === filter);
 
   const activeCert = lightboxIndex !== null ? visibleCerts[lightboxIndex] ?? null : null;
 
@@ -105,25 +56,25 @@ export function AwardsSection() {
         <div className="section-heading-row">
           <div>
             <span className="section-tag" style={{ color: 'var(--gray-dark)' }}>
-              [02.1 / HONORS &amp; CERTIFICATIONS]
+              {ui.awards.tag}
             </span>
             <h2 id="awards-heading" className="section-title" style={{ color: 'var(--white)' }}>
-              Awards, finalist honors &amp;{' '}
-              <span className="highlight-blue">verified credentials</span>
+              {ui.awards.headingStart}
+              <span className="highlight-blue">{ui.awards.headingHighlight}</span>
             </h2>
           </div>
           <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--gray-dark)' }}>
-            2026 RECORD · 02 HONORS · 07 CERTIFICATES
+            {ui.awards.recordCount}
           </span>
         </div>
 
         <h3 className="awards-subhead">
           <Award size={14} strokeWidth={1.75} />
-          <span>Competition Finalist Honors</span>
+          <span>{ui.awards.honorsSubhead}</span>
         </h3>
 
         <div className="honors-grid">
-          {HONORS.map((honor) => (
+          {honors.map((honor) => (
             <article key={honor.id} className="honor-card">
               <div>
                 <div className="honor-top">
@@ -154,11 +105,11 @@ export function AwardsSection() {
 
         <div className="filter-bar">
           <h3 className="awards-subhead" style={{ margin: 0 }}>
-            <span>Verified Certifications &amp; Badges</span>
+            <span>{ui.awards.certsSubhead}</span>
           </h3>
 
-          <div className="filter-tabs" role="tablist" aria-label="Filter certificates by issuer">
-            {CERT_FILTERS.map((tab) => (
+          <div className="filter-tabs" role="tablist" aria-label={ui.awards.filterAria}>
+            {ui.awards.filters.map((tab) => (
               <button
                 key={tab.id}
                 id={`cert-filter-${tab.id.toLowerCase()}`}
@@ -181,17 +132,15 @@ export function AwardsSection() {
                 type="button"
                 className="cert-thumb-btn"
                 onClick={() => setLightboxIndex(idx)}
-                aria-label={`Inspect ${cert.title} certificate`}
+                aria-label={`${ui.awards.inspect} ${cert.title}`}
               >
-                {cert.image ? (
+                {cert.image && (
                   <img
                     src={cert.image}
-                    alt={`${cert.title} certificate issued by ${cert.issuer}`}
+                    alt={`${cert.title} (${cert.issuer})`}
                     className="cert-thumb-img"
                     loading="lazy"
                   />
-                ) : (
-                  <OpenAIBadgeArt cert={cert} />
                 )}
               </button>
 
@@ -217,7 +166,7 @@ export function AwardsSection() {
                     onClick={() => setLightboxIndex(idx)}
                   >
                     <Maximize2 size={12} strokeWidth={1.75} />
-                    <span>Inspect</span>
+                    <span>{ui.awards.inspect}</span>
                   </button>
 
                   {cert.verifyUrl && (
@@ -228,7 +177,7 @@ export function AwardsSection() {
                       className="cert-link"
                       style={{ color: '#9DA0FF' }}
                     >
-                      <span>Verify</span>
+                      <span>{ui.awards.verify}</span>
                       <ExternalLink size={12} strokeWidth={1.75} />
                     </a>
                   )}
@@ -239,7 +188,6 @@ export function AwardsSection() {
         </div>
       </div>
 
-      {/* Certificate Lightbox Modal */}
       {activeCert && lightboxIndex !== null && (
         <div
           className="modal-backdrop"
@@ -262,7 +210,7 @@ export function AwardsSection() {
                 type="button"
                 className="modal-close-btn"
                 onClick={() => setLightboxIndex(null)}
-                aria-label="Close certificate preview"
+                aria-label={ui.awards.closePreviewAria}
               >
                 <X size={16} strokeWidth={1.75} />
               </button>
@@ -270,15 +218,11 @@ export function AwardsSection() {
 
             <div className="cert-lightbox-body">
               <div className="cert-lightbox-stage">
-                {activeCert.image ? (
+                {activeCert.image && (
                   <img
                     src={activeCert.image}
-                    alt={`${activeCert.title} full certificate`}
+                    alt={`${activeCert.title} (${activeCert.issuer})`}
                   />
-                ) : (
-                  <div style={{ width: '100%', maxWidth: 480, minHeight: 260 }}>
-                    <OpenAIBadgeArt cert={activeCert} />
-                  </div>
                 )}
               </div>
 
@@ -295,7 +239,7 @@ export function AwardsSection() {
                     className="mono"
                     style={{ fontSize: '0.68rem', color: 'var(--gray-dark)', marginTop: '0.3rem' }}
                   >
-                    {activeCert.programType} · Issued {activeCert.issuedDate}
+                    {activeCert.programType} · {ui.awards.issuedPrefix} {activeCert.issuedDate}
                     {activeCert.credentialId ? ` · ID ${activeCert.credentialId}` : ''}
                   </div>
                 </div>
@@ -307,7 +251,7 @@ export function AwardsSection() {
                     rel="noreferrer"
                     className="btn-mono btn-mono-primary"
                   >
-                    VERIFY CREDENTIAL <ExternalLink size={13} strokeWidth={1.75} />
+                    {ui.awards.verifyCredential} <ExternalLink size={13} strokeWidth={1.75} />
                   </a>
                 )}
               </div>
@@ -331,7 +275,7 @@ export function AwardsSection() {
                     )
                   }
                 >
-                  <ChevronLeft size={14} strokeWidth={1.75} /> PREV
+                  <ChevronLeft size={14} strokeWidth={1.75} /> {ui.awards.prev}
                 </button>
                 <button
                   type="button"
@@ -340,7 +284,7 @@ export function AwardsSection() {
                     setLightboxIndex((lightboxIndex + 1) % visibleCerts.length)
                   }
                 >
-                  NEXT <ChevronRight size={14} strokeWidth={1.75} />
+                  {ui.awards.next} <ChevronRight size={14} strokeWidth={1.75} />
                 </button>
               </div>
             </div>

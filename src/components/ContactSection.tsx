@@ -1,21 +1,31 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
 import { BrandMark, DotMatrixGlobe } from './BrandMark';
-import { PROFILE } from '../data/portfolio';
+import { CONTACT_INFO, getPortfolioContent, type Lang } from '../data/portfolio';
 
-export function ContactSection() {
+interface ContactSectionProps {
+  lang: Lang;
+}
+
+export function ContactSection({ lang }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submittedNote, setSubmittedNote] = useState<string | null>(null);
 
+  const { ui } = getPortfolioContent(lang);
+
+  useEffect(() => {
+    setSubmittedNote(null);
+  }, [lang]);
+
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(CONTACT_INFO.email);
     } catch {
       const textarea = document.createElement('textarea');
-      textarea.value = PROFILE.email;
+      textarea.value = CONTACT_INFO.email;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
@@ -29,22 +39,20 @@ export function ContactSection() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const cleanSubject = subject.trim() || 'Portfolio Inquiry — Collaboration / Internship';
+    const cleanSubject = subject.trim() || ui.contact.defaultSubject;
     const bodyLines = [
-      name.trim() ? `From: ${name.trim()}` : '',
+      name.trim() ? `${ui.contact.fromPrefix} ${name.trim()}` : '',
       '',
-      message.trim() || 'Hi Rafi, I visited your portfolio and would like to connect.',
+      message.trim() || ui.contact.defaultBody,
     ]
       .filter(Boolean)
       .join('\n');
 
-    const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+    const mailtoUrl = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
       cleanSubject
     )}&body=${encodeURIComponent(bodyLines)}`;
 
-    setSubmittedNote(
-      `Opening your email client to send "${cleanSubject}" to ${PROFILE.email}.`
-    );
+    setSubmittedNote(ui.contact.statusNote(cleanSubject, CONTACT_INFO.email));
     window.location.href = mailtoUrl;
   };
 
@@ -57,29 +65,25 @@ export function ContactSection() {
               <DotMatrixGlobe />
             </div>
             <span className="section-tag" style={{ color: 'rgba(255,255,255,0.88)' }}>
-              [04 / CONTACT · GET IN TOUCH]
+              {ui.contact.tag}
             </span>
             <h2
               id="contact-heading"
               className="section-title"
               style={{ color: 'var(--white)', marginTop: '0.7rem' }}
             >
-              Let’s build something precise together
+              {ui.contact.heading}
             </h2>
-            <p className="contact-mission">
-              OPEN FOR INTERNSHIPS &amp; COLLABORATIVE PROJECTS IN DATA ANALYTICS, AI ENGINEERING,
-              AND CLOUD COMPUTING.
-            </p>
+            <p className="contact-mission">{ui.contact.mission}</p>
           </div>
 
           <div className="contact-grid">
-            {/* Direct public channels (no phone number included) */}
             <div className="channels-panel">
               <div className="channel-row">
                 <div>
-                  <span className="channel-label">EMAIL · PRIMARY</span>
-                  <a href={`mailto:${PROFILE.email}`} className="channel-value">
-                    {PROFILE.email}
+                  <span className="channel-label">{ui.contact.emailLabel}</span>
+                  <a href={`mailto:${CONTACT_INFO.email}`} className="channel-value">
+                    {CONTACT_INFO.email}
                   </a>
                 </div>
                 <button
@@ -91,12 +95,12 @@ export function ContactSection() {
                   {copied ? (
                     <>
                       <Check size={13} strokeWidth={2} />
-                      <span>COPIED</span>
+                      <span>{ui.contact.copied}</span>
                     </>
                   ) : (
                     <>
                       <Copy size={13} strokeWidth={1.75} />
-                      <span>COPY EMAIL</span>
+                      <span>{ui.contact.copyEmail}</span>
                     </>
                   )}
                 </button>
@@ -104,52 +108,52 @@ export function ContactSection() {
 
               <div className="channel-row">
                 <div>
-                  <span className="channel-label">LINKEDIN</span>
+                  <span className="channel-label">{ui.contact.linkedinLabel}</span>
                   <a
-                    href={PROFILE.linkedinUrl}
+                    href={CONTACT_INFO.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="channel-value"
                   >
-                    {PROFILE.linkedinHandle}
+                    {CONTACT_INFO.linkedinHandle}
                   </a>
                 </div>
                 <a
-                  href={PROFILE.linkedinUrl}
+                  href={CONTACT_INFO.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="btn-mono btn-mono-outline-white"
                 >
-                  CONNECT <ExternalLink size={13} strokeWidth={1.75} />
+                  {ui.contact.linkedinBtn} <ExternalLink size={13} strokeWidth={1.75} />
                 </a>
               </div>
 
               <div className="channel-row">
                 <div>
-                  <span className="channel-label">GITHUB</span>
+                  <span className="channel-label">{ui.contact.githubLabel}</span>
                   <a
-                    href={PROFILE.githubUrl}
+                    href={CONTACT_INFO.githubUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="channel-value"
                   >
-                    {PROFILE.githubHandle}
+                    {CONTACT_INFO.githubHandle}
                   </a>
                 </div>
                 <a
-                  href={PROFILE.githubUrl}
+                  href={CONTACT_INFO.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="btn-mono btn-mono-outline-white"
                 >
-                  VIEW REPOS <ExternalLink size={13} strokeWidth={1.75} />
+                  {ui.contact.githubBtn} <ExternalLink size={13} strokeWidth={1.75} />
                 </a>
               </div>
 
               <div className="channel-row">
                 <div>
-                  <span className="channel-label">BASE LOCATION</span>
-                  <span className="channel-value">{PROFILE.location}</span>
+                  <span className="channel-label">{ui.contact.locationLabel}</span>
+                  <span className="channel-value">{ui.contact.locationValue}</span>
                 </div>
                 <span className="mono" style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.85)' }}>
                   UTC+07 · WIB
@@ -157,47 +161,46 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Signature Datalane serrated thermal-receipt composer */}
             <div className="receipt-wrapper">
               <div className="receipt-edge" aria-hidden="true" />
               <form className="receipt-card" onSubmit={handleSubmit}>
                 <div className="receipt-head">
-                  <div className="receipt-head-title">Dispatch Message</div>
+                  <div className="receipt-head-title">{ui.contact.formTitle}</div>
                   <div className="receipt-head-sub">
-                    TO: {PROFILE.email.toUpperCase()} · 2026
+                    {ui.contact.formToPrefix} {CONTACT_INFO.email.toUpperCase()} · 2026
                   </div>
                 </div>
 
                 <div className="receipt-field">
-                  <label htmlFor="contact-name">Your Name</label>
+                  <label htmlFor="contact-name">{ui.contact.nameLabel}</label>
                   <input
                     id="contact-name"
                     type="text"
                     className="receipt-input"
-                    placeholder="Alex Pratama / Engineering Team"
+                    placeholder={ui.contact.namePlaceholder}
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                   />
                 </div>
 
                 <div className="receipt-field">
-                  <label htmlFor="contact-subject">Subject</label>
+                  <label htmlFor="contact-subject">{ui.contact.subjectLabel}</label>
                   <input
                     id="contact-subject"
                     type="text"
                     className="receipt-input"
-                    placeholder="AI Engineering Internship / Project Collaboration"
+                    placeholder={ui.contact.subjectPlaceholder}
                     value={subject}
                     onChange={(event) => setSubject(event.target.value)}
                   />
                 </div>
 
                 <div className="receipt-field">
-                  <label htmlFor="contact-message">Message</label>
+                  <label htmlFor="contact-message">{ui.contact.messageLabel}</label>
                   <textarea
                     id="contact-message"
                     className="receipt-textarea"
-                    placeholder="Share context about the role, research topic, or build you have in mind..."
+                    placeholder={ui.contact.messagePlaceholder}
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
                     required
@@ -205,7 +208,7 @@ export function ContactSection() {
                 </div>
 
                 <button id="contact-submit-btn" type="submit" className="receipt-submit">
-                  <span>TRANSMIT MESSAGE</span>
+                  <span>{ui.contact.submitBtn}</span>
                   <ArrowRight size={14} strokeWidth={1.75} />
                 </button>
 
@@ -215,7 +218,7 @@ export function ContactSection() {
                   </div>
                 )}
 
-                <div className="receipt-footer-note">Thank you for visiting.</div>
+                <div className="receipt-footer-note">{ui.contact.footerNote}</div>
               </form>
               <div className="receipt-edge receipt-edge-bottom" aria-hidden="true" />
             </div>
@@ -228,20 +231,20 @@ export function ContactSection() {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
             <BrandMark size={24} />
             <span className="sans" style={{ fontWeight: 700, fontSize: '0.88rem', letterSpacing: '-0.01em' }}>
-              {PROFILE.fullName.toUpperCase()}
+              {CONTACT_INFO.fullName.toUpperCase()}
             </span>
           </div>
 
           <div className="footer-links">
-            <a href="#portofolio">Portofolio¹</a>
-            <a href="#bio">Bio²</a>
-            <a href="#awards">Awards</a>
-            <a href="#projek">Projek³</a>
-            <a href="#contact">Contact⁴</a>
+            <a href="#portofolio">{ui.nav.portofolio.charAt(0) + ui.nav.portofolio.slice(1).toLowerCase()}¹</a>
+            <a href="#bio">{ui.nav.bio.charAt(0) + ui.nav.bio.slice(1).toLowerCase()}²</a>
+            <a href="#awards">{ui.nav.awardsLink}</a>
+            <a href="#projek">{ui.nav.projek.charAt(0) + ui.nav.projek.slice(1).toLowerCase()}³</a>
+            <a href="#contact">{ui.nav.contact.charAt(0) + ui.nav.contact.slice(1).toLowerCase()}⁴</a>
           </div>
 
           <div className="footer-copy">
-            © 2026 {PROFILE.fullName} · Built with React, Vite &amp; Vanilla CSS
+            © 2026 {CONTACT_INFO.fullName} · {ui.contact.copyrightText}
           </div>
         </div>
       </footer>
